@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bulunangko</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #FFFFFF;
+  --off: #F8F7F4;
+  --border: #E8E6E0;
+  --border-hover: #C8C5BC;
+  --text: #18171A;
+  --muted: #6E6C68;
+  --faint: #AEACA6;
+  --accent: #18171A;
+  --tag-bg: #F0EEE9;
+  --tag-text: #6E6C68;
+  --soon-bg: #F5F5F5;
+  --soon-text: #AEACA6;
+  --radius: 12px;
+  --radius-sm: 7px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Geist', system-ui, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ── */
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 72px 28px 100px;
+}
+
+/* ── Hero ── */
+.hero { margin-bottom: 64px; }
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  font-family: 'Instrument Serif', serif;
+  font-size: 20px;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.hero-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.hero-desc {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 480px;
+  font-weight: 300;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  letter-spacing: 0.01em;
+}
+
+/* ── Section ── */
+.section { margin-bottom: 52px; }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Cards ── */
+.cards { display: flex; flex-direction: column; gap: 1px; }
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color .18s, background .18s, transform .18s;
+  cursor: pointer;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+  background: var(--off);
+  transform: translateY(-1px);
+}
+
+.card.soon {
+  opacity: .55;
+  cursor: default;
+  pointer-events: none;
+}
+
+.card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--off);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.card-body { flex: 1; min-width: 0; }
+
+.card-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+  font-weight: 300;
+}
+
+.card-arrow {
+  font-size: 16px;
+  color: var(--faint);
+  flex-shrink: 0;
+  transition: transform .18s, color .18s;
+}
+
+.card:hover .card-arrow {
+  transform: translateX(3px);
+  color: var(--muted);
+}
+
+.soon-badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--soon-bg);
+  color: var(--soon-text);
+  flex-shrink: 0;
+  letter-spacing: .03em;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 52px 0;
+}
+
+/* ── Footer ── */
+.footer {
+  font-size: 12px;
+  color: var(--faint);
+  font-weight: 300;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border);
+  vertical-align: middle;
+  margin: 0 6px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 520px) {
+  .page { padding: 48px 20px 80px; }
+  .hero-name { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="avatar">B</div>
+    <h1 class="hero-name">Bulunangko<br><em>Personal Portal</em></h1>
+    <p class="hero-desc">
+      Data Engineer · PT Mitsui Leasing Capital Indonesia.<br>
+      Membangun hal-hal kecil yang berguna — di tempat kerja, di pasar modal, dan di luar itu.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Data Engineering</span>
+      <span class="tag">SQL Server · Python</span>
+      <span class="tag">IDX Investor</span>
+      <span class="tag">Depok / Bekasi</span>
+    </div>
+  </div>
+
+  <!-- Akademik -->
+  <div class="section">
+    <div class="section-label">Akademik</div>
+    <div class="cards">
+
+      <a class="card" href="roadmap-s2-mmt-its.html">
+        <div class="card-icon">🎓</div>
+        <div class="card-body">
+          <div class="card-title">Roadmap S2 MMT ITS</div>
+          <div class="card-sub">Checklist persiapan pendaftaran Magister Manajemen Teknologi ITS — intake Februari 2027</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Karier & Proyek -->
+  <div class="section">
+    <div class="section-label">Karier &amp; Proyek</div>
+    <div class="cards">
+
+      <div class="card soon">
+        <div class="card-icon">🗂</div>
+        <div class="card-body">
+          <div class="card-title">Portofolio</div>
+          <div class="card-sub">Proyek data engineering, migrasi, pipeline, dan open source</div>
+        </div>
+        <span class="soon-badge">Segera</span>
+      </div>
+
+      <div class="card soon">
+        <div class="card-icon">🔗</div>
+        <div class="card-body">
+          <div class="card-title">Link Penting</div>
+          <div class="card-sub">Tools, referensi, dokumentasi, dan resource yang sering dipakai</div>
+        </div>
+        <span class="soon-badge">Segera</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Personal -->
+  <div class="section">
+    <div class="section-label">Personal</div>
+    <div class="cards">
+
+      <div class="card soon">
+        <div class="card-icon">📓</div>
+        <div class="card-body">
+          <div class="card-title">Jurnal</div>
+          <div class="card-sub">Catatan harian, refleksi, dan hal-hal yang sedang dipelajari</div>
+        </div>
+        <span class="soon-badge">Segera</span>
+      </div>
+
+      <div class="card soon">
+        <div class="card-icon">📈</div>
+        <div class="card-body">
+          <div class="card-title">Tracker Keuangan &amp; Investasi</div>
+          <div class="card-sub">Pantau portofolio saham IDX, reksa dana, dan target keuangan</div>
+        </div>
+        <span class="soon-badge">Segera</span>
+      </div>
+
+      <div class="card soon">
+        <div class="card-icon">👤</div>
+        <div class="card-body">
+          <div class="card-title">Tentang Saya</div>
+          <div class="card-sub">Latar belakang, pengalaman, nilai, dan hal yang saya kerjakan</div>
+        </div>
+        <span class="soon-badge">Segera</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Bulunangko</span>
+    <span>
+      Data Engineer
+      <span class="footer-dot"></span>
+      Depok, Jawa Barat
+      <span class="footer-dot"></span>
+      <span id="year"></span>
+    </span>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
