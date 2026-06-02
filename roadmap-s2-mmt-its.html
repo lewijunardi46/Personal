@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap S2 MMT ITS — Intake Februari 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface2: #F0EDE6;
+  --border: rgba(0,0,0,0.09);
+  --border-strong: rgba(0,0,0,0.18);
+  --text: #1A1916;
+  --text-muted: #6B6860;
+  --text-faint: #A8A59E;
+  --teal: #0F6E56;
+  --teal-bg: #E1F5EE;
+  --teal-text: #085041;
+  --blue: #185FA5;
+  --blue-bg: #E6F1FB;
+  --blue-text: #0C447C;
+  --amber: #854F0B;
+  --amber-bg: #FAEEDA;
+  --amber-text: #633806;
+  --red: #A32D2D;
+  --red-bg: #FCEBEB;
+  --red-text: #791F1F;
+  --purple: #3C3489;
+  --purple-bg: #EEEDFE;
+  --purple-text: #26215C;
+  --gray-bg: #F0EDE6;
+  --gray-text: #5F5E5A;
+  --prog-green: #1D9E75;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Header */
+.header { margin-bottom: 40px; }
+.header-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 10px;
+}
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.header-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Alert */
+.alert {
+  background: var(--amber-bg);
+  border: 1px solid rgba(186,117,23,0.2);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--amber-text);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+.alert strong { color: var(--amber); }
+
+/* Progress */
+.prog-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+.prog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.prog-title { font-weight: 500; font-size: 14px; }
+.prog-pct { font-weight: 500; font-size: 14px; color: var(--prog-green); }
+.prog-track {
+  height: 8px;
+  background: var(--surface2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.prog-fill {
+  height: 100%;
+  background: var(--prog-green);
+  border-radius: 4px;
+  transition: width .4s ease;
+  width: 0%;
+}
+.prog-sub { font-size: 12px; color: var(--text-faint); }
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.leg { display: flex; align-items: center; gap: 5px; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Month cards */
+.month-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: box-shadow .2s;
+}
+.month-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+.month-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s;
+}
+.month-head:hover { background: var(--surface2); }
+.month-head.open { border-bottom: 1px solid var(--border); }
+
+.m-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.m-title { font-weight: 500; font-size: 14px; flex: 1; }
+.m-meta { font-size: 12px; color: var(--text-muted); }
+.m-count { font-size: 12px; color: var(--text-faint); min-width: 32px; text-align: right; }
+.m-chev {
+  font-size: 16px;
+  color: var(--text-faint);
+  transition: transform .25s;
+  line-height: 1;
+}
+.m-chev.open { transform: rotate(180deg); }
+
+/* Task list */
+.task-list { padding: 6px 18px 12px; }
+
+.task-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.task-row:last-child { border-bottom: none; }
+
+.cb {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, border-color .15s;
+}
+.cb:hover { border-color: var(--prog-green); }
+.cb.done { background: var(--prog-green); border-color: var(--prog-green); }
+.cb-check {
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.cb.done .cb-check { opacity: 1; }
+
+.task-body { flex: 1; min-width: 0; }
+.task-title { font-size: 13px; color: var(--text); line-height: 1.45; }
+.task-title.done { color: var(--text-faint); text-decoration: line-through; }
+.task-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
+.task-sub.done { color: var(--text-faint); }
+
+.badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.b-red    { background: var(--red-bg);    color: var(--red-text); }
+.b-amber  { background: var(--amber-bg);  color: var(--amber-text); }
+.b-blue   { background: var(--blue-bg);   color: var(--blue-text); }
+.b-green  { background: var(--teal-bg);   color: var(--teal-text); }
+.b-purple { background: var(--purple-bg); color: var(--purple-text); }
+.b-gray   { background: var(--gray-bg);   color: var(--gray-text); }
+
+/* Score input */
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.score-input {
+  width: 80px;
+  height: 30px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 10px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color .15s;
+}
+.score-input:focus { border-color: var(--blue); }
+.score-lbl { font-size: 11px; color: var(--text-faint); }
+.spill {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.sp-ok   { background: var(--teal-bg);   color: var(--teal-text); }
+.sp-warn { background: var(--amber-bg);  color: var(--amber-text); }
+.sp-fail { background: var(--red-bg);    color: var(--red-text); }
+
+/* Footer strip */
+.footer-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--purple);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 18px;
+  margin-top: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.footer-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.footer-strip strong { color: var(--text); }
+
+/* Reset button */
+.reset-wrap {
+  text-align: right;
+  margin-bottom: 12px;
+}
+.reset-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--text-faint);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: color .15s, background .15s;
+}
+.reset-btn:hover { color: var(--text-muted); background: var(--surface2); }
+
+/* Toefl chart summary */
+.score-summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+}
+.score-summary-title {
+  font-weight: 500;
+  font-size: 13px;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+}
+.score-cell {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  text-align: center;
+}
+.score-cell-month { font-size: 10px; color: var(--text-faint); margin-bottom: 4px; }
+.score-cell-val { font-size: 18px; font-weight: 500; font-family: 'DM Serif Display', serif; line-height: 1; }
+.score-cell-val.ok   { color: var(--teal); }
+.score-cell-val.warn { color: var(--amber); }
+.score-cell-val.fail { color: var(--red); }
+.score-cell-val.empty { color: var(--text-faint); font-size: 14px; font-family: 'DM Sans', sans-serif; }
+.score-target {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 10px;
+  text-align: right;
+}
+
+@media (max-width: 520px) {
+  .page { padding: 28px 16px 60px; }
+  .header h1 { font-size: 26px; }
+  .m-meta { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-eyebrow">Institut Teknologi Sepuluh Nopember</div>
+    <h1>Roadmap S2 MMT ITS<br>Intake Februari 2027</h1>
+    <p class="header-sub">Checklist persiapan pendaftaran Magister Manajemen Teknologi ITS — Semester Genap 2026/2027. Progress tersimpan otomatis di browser.</p>
+  </div>
+
+  <div class="alert">
+    <strong>Estimasi jadwal</strong> — berdasarkan pola Semester Genap 2025/2026. Jadwal resmi belum dirilis. Pantau <a href="https://smits.its.ac.id" target="_blank" style="color:var(--amber);">smits.its.ac.id</a> mulai Juli 2026.
+  </div>
+
+  <div class="prog-card">
+    <div class="prog-header">
+      <span class="prog-title">Progress keseluruhan</span>
+      <span class="prog-pct" id="gpct">0%</span>
+    </div>
+    <div class="prog-track">
+      <div class="prog-fill" id="gfill"></div>
+    </div>
+    <div class="prog-sub" id="gsub">0 dari 0 item selesai</div>
+  </div>
+
+  <div class="score-summary">
+    <div class="score-summary-title">Progres skor TOEFL prediction</div>
+    <div class="score-grid" id="score-grid"></div>
+    <div class="score-target">Passing grade ITS: <strong>477</strong> / 700</div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:#E24B4A"></div>Kritis</div>
+    <div class="leg"><div class="leg-dot" style="background:#EF9F27"></div>Penting</div>
+    <div class="leg"><div class="leg-dot" style="background:#378ADD"></div>Rutin / persiapan</div>
+    <div class="leg"><div class="leg-dot" style="background:#1D9E75"></div>Administrasi</div>
+    <div class="leg"><div class="leg-dot" style="background:#7F77DD"></div>Seleksi masuk</div>
+  </div>
+
+  <div class="reset-wrap">
+    <button class="reset-btn" onclick="resetAll()">↺ Reset semua progress</button>
+  </div>
+
+  <div id="months-container"></div>
+
+  <div class="footer-strip">
+    <span class="footer-icon">📌</span>
+    <div>
+      <strong>Target akhir pendaftaran: ~29–31 Desember 2026.</strong> Ujian masuk ~5–9 Januari 2027. Pengumuman ~12 Januari 2027. Semua tanggal adalah estimasi — perbarui setelah jadwal resmi ITS dirilis.
+    </div>
+  </div>
+
+</div>
+
+<script>
+const MONTHS = [
+  {
+    id:'jun', label:'Juni 2026', meta:'Fondasi awal', color:'#378ADD', open:true,
+    tasks:[
+      {id:'j1', text:'Konfirmasi akreditasi Atma Jaya Yogyakarta & Prodi Informatika', sub:'Cek BAN-PT (ban-pt.kemdikbud.go.id) — harus ≥ B untuk memenuhi syarat', badge:'b-red', label:'Segera'},
+      {id:'j2', text:'Identifikasi & konfirmasi 2 rekomendator', sub:'Atasan di MLCI atau mantan dosen/pembimbing skripsi Atma Jaya', badge:'b-red', label:'Segera'},
+      {id:'j3', text:'Konfirmasi ke prodi MMT ITS: sertifikat TOEFL Bappenas diterima?', sub:'Tanya via email/WA prodi sebelum bayar Rp642.000 untuk tes 19 Sept', badge:'b-amber', label:'Penting'},
+      {id:'j4', text:'TOEFL prediction #1 — baseline', sub:'Ukur posisi awal. Target ≥ 477 (wajib), idealnya 550+', badge:'b-blue', label:'Rutin', score:true, sk:'s_jun', slabel:'Juni'},
+      {id:'j5', text:'Mulai belajar materi TPA BAPPENAS', sub:'Verbal, numerik, penalaran — latihan soal harian. Target skor ≥ 477', badge:'b-blue', label:'Persiapan'},
+    ]
+  },
+  {
+    id:'jul', label:'Juli 2026', meta:'Persiapan intensif', color:'#378ADD', open:false,
+    tasks:[
+      {id:'ju1', text:'TOEFL prediction #2', sub:'Evaluasi progres dari Juni, identifikasi kelemahan spesifik', badge:'b-blue', label:'Rutin', score:true, sk:'s_jul', slabel:'Juli'},
+      {id:'ju2', text:'Mulai draft usulan topik penelitian', sub:'Arah: data governance di leasing, enterprise data architecture, DX industri keuangan', badge:'b-amber', label:'Penting'},
+      {id:'ju3', text:'Pantau pembukaan jadwal PMB ITS 2026/2027', sub:'Cek smits.its.ac.id — jadwal resmi semester genap biasanya rilis Juli–Agustus', badge:'b-blue', label:'Monitor'},
+      {id:'ju4', text:'Cari jadwal TPKA ITS atau TPA BAPPENAS slot lebih awal', sub:'Cek tpka.its.ac.id — slot Juli–Agustus lebih aman dari September', badge:'b-amber', label:'Penting'},
+    ]
+  },
+  {
+    id:'agu', label:'Agustus 2026', meta:'Matangkan dokumen', color:'#EF9F27', open:false,
+    tasks:[
+      {id:'a1', text:'TOEFL prediction #3', sub:'Harus konsisten di atas 477 sebelum ambil tes resmi', badge:'b-blue', label:'Rutin', score:true, sk:'s_agu', slabel:'Agust'},
+      {id:'a2', text:'Finalisasi draft usulan topik penelitian', sub:'Download template dari smits.its.ac.id, lengkapi sesuai format ITS', badge:'b-amber', label:'Penting'},
+      {id:'a3', text:'Siapkan semua dokumen scan', sub:'Ijazah S1, transkrip, KTP, foto 3×4, sertifikat TOEFL & TPKA (jika sudah terbit)', badge:'b-blue', label:'Administrasi'},
+      {id:'a4', text:'Ikuti TPA/TPKA jika ada slot Agustus', sub:'Lebih awal lebih aman — sertifikat biasanya terbit beberapa hari setelah tes', badge:'b-amber', label:'Opsional'},
+    ]
+  },
+  {
+    id:'sep', label:'September 2026', meta:'Tes resmi utama', color:'#E24B4A', open:false,
+    tasks:[
+      {id:'s1', text:'TOEFL prediction #4', sub:'Simulasi kondisi tes sesungguhnya — waktu ketat, tanpa distraksi', badge:'b-blue', label:'Rutin', score:true, sk:'s_sep', slabel:'Sept'},
+      {id:'s2', text:'Daftar TOEFL Bappenas Online — batas 16 September', sub:'Tes 19 Sept. Biaya Rp642.000. Daftar hanya jika sudah dikonfirmasi diterima ITS', badge:'b-amber', label:'16 Sept'},
+      {id:'s3', text:'Ikuti TPA BAPPENAS Online — 27 September', sub:'Batas daftar 24 Sept. Penyelenggara ET Certification. Target skor ≥ 477', badge:'b-red', label:'27 Sept'},
+      {id:'s4', text:'Ikuti TOEFL resmi (19 September atau jadwal lain)', sub:'Jika TOEFL Bappenas tidak diakui ITS, gunakan jadwal ITP/PTN alternatif', badge:'b-red', label:'19 Sept'},
+    ]
+  },
+  {
+    id:'okt', label:'Oktober 2026', meta:'Pendaftaran dibuka', color:'#E24B4A', open:false,
+    tasks:[
+      {id:'o1', text:'TOEFL prediction #5', sub:'Jika sertifikat resmi belum ada, ini buffer terakhir untuk retake', badge:'b-blue', label:'Rutin', score:true, sk:'s_okt', slabel:'Okt'},
+      {id:'o2', text:'Submit pendaftaran online di SMITS', sub:'Isi formulir lengkap, masukkan nama & email 2 rekomendator, upload semua dokumen', badge:'b-red', label:'Segera buka'},
+      {id:'o3', text:'Bayar biaya pendaftaran', sub:'Lakukan segera setelah isi formulir — jangan tunggu mepet deadline', badge:'b-red', label:'Kritis'},
+      {id:'o4', text:'Follow-up 2 rekomendator setelah finalisasi', sub:'Link dikirim sistem ke email mereka — minta diisi dalam 1–2 hari', badge:'b-red', label:'Kritis'},
+      {id:'o5', text:'Pastikan semua sertifikat sudah di tangan', sub:'TOEFL + TPA/TPKA harus sudah terbit dan siap di-upload ke SMITS', badge:'b-amber', label:'Penting'},
+    ]
+  },
+  {
+    id:'nov', label:'November 2026', meta:'Lengkapi & perkuat', color:'#1D9E75', open:false,
+    tasks:[
+      {id:'n1', text:'TOEFL prediction #6', sub:'Jika masih ada waktu retake tes resmi sebelum deadline Desember', badge:'b-blue', label:'Rutin', score:true, sk:'s_nov', slabel:'Nov'},
+      {id:'n2', text:'Persiapan tes tulis materi bidang MMT', sub:'Manajemen teknologi, inovasi, strategi bisnis digital, transformasi digital', badge:'b-purple', label:'Seleksi'},
+      {id:'n3', text:'Persiapan wawancara seleksi', sub:'Narasi motivasi, relevansi karier data engineering, visi topik penelitian', badge:'b-purple', label:'Seleksi'},
+      {id:'n4', text:'Cek status kelengkapan berkas di SMITS', sub:'Pastikan semua dokumen sudah terverifikasi sistem', badge:'b-green', label:'Administrasi'},
+    ]
+  },
+  {
+    id:'des', label:'Desember 2026', meta:'Deadline akhir pendaftaran', color:'#E24B4A', open:false,
+    tasks:[
+      {id:'d1', text:'Deadline pembayaran biaya pendaftaran — ~29 Desember', sub:'Lakukan pembayaran paling lambat H-2 dari deadline pengisian SMITS', badge:'b-red', label:'~29 Des'},
+      {id:'d2', text:'Deadline pengisian SMITS — ~31 Desember 2026', sub:'Finalisasi semua isian sebelum tengah malam. Estimasi berdasarkan pola tahun lalu', badge:'b-red', label:'~31 Des'},
+      {id:'d3', text:'Konfirmasi ulang rekomendator sudah mengisi', sub:'Cek status di dashboard SMITS — jika belum, follow-up segera', badge:'b-red', label:'Kritis'},
+      {id:'d4', text:'TOEFL prediction #7 (opsional)', sub:'Validasi terakhir sebelum ujian masuk Januari', badge:'b-gray', label:'Opsional', score:true, sk:'s_des', slabel:'Des'},
+    ]
+  },
+  {
+    id:'jan', label:'Januari 2027', meta:'Seleksi masuk', color:'#7F77DD', open:false,
+    tasks:[
+      {id:'ja1', text:'Ikuti ujian masuk — ~5–9 Januari 2027', sub:'Tes tulis materi bidang + wawancara. Jadwal diinfokan prodi via email', badge:'b-purple', label:'~5–9 Jan'},
+      {id:'ja2', text:'Pantau pengumuman hasil — ~12 Januari 2027', sub:'Cek email dan portal SMITS sekitar pukul 21.00 WIB', badge:'b-purple', label:'~12 Jan'},
+      {id:'ja3', text:'Isi SIPMABA jika diterima — ~13–15 Januari', sub:'Upload dokumen lengkap. Jika tidak diisi tepat waktu = dianggap mengundurkan diri', badge:'b-red', label:'Kritis'},
+      {id:'ja4', text:'Verifikasi SIPMABA — ~16–20 Januari', sub:'Tunggu konfirmasi verifikasi dari pihak ITS', badge:'b-green', label:'Administrasi'},
+      {id:'ja5', text:'Daftar ulang & bayar SPP — ~21–23 Januari', sub:'Selesaikan dalam jadwal yang ditentukan untuk mengunci tempat kuliah', badge:'b-red', label:'Final'},
+    ]
+  }
+];
+
+const SCORE_MONTHS = MONTHS.flatMap(m => m.tasks.filter(t => t.score).map(t => ({sk: t.sk, label: t.slabel})));
+
+const ST = (() => { try { return JSON.parse(localStorage.getItem('mmt_its_feb27') || '{}'); } catch(e) { return {}; } })();
+const save = () => { try { localStorage.setItem('mmt_its_feb27', JSON.stringify(ST)); } catch(e) {} };
+
+function spill(val) {
+  const n = parseInt(val);
+  if (!val || isNaN(n)) return '';
+  if (n >= 477) return `<span class="spill sp-ok">✓ ${n} — lulus syarat</span>`;
+  if (n >= 420) return `<span class="spill sp-warn">△ ${n} — perlu ditingkatkan</span>`;
+  return `<span class="spill sp-fail">✕ ${n} — di bawah 477</span>`;
+}
+
+function renderScoreGrid() {
+  const grid = document.getElementById('score-grid');
+  grid.innerHTML = SCORE_MONTHS.map(({sk, label}) => {
+    const v = parseInt(ST[sk]);
+    const hasVal = ST[sk] && !isNaN(v);
+    const cls = hasVal ? (v >= 477 ? 'ok' : v >= 420 ? 'warn' : 'fail') : 'empty';
+    const display = hasVal ? v : '—';
+    return `<div class="score-cell">
+      <div class="score-cell-month">${label}</div>
+      <div class="score-cell-val ${cls}">${display}</div>
+    </div>`;
+  }).join('');
+}
+
+function render() {
+  const mc = document.getElementById('months-container');
+  mc.innerHTML = '';
+  MONTHS.forEach(m => {
+    const open = ST['o_' + m.id] !== undefined ? ST['o_' + m.id] : m.open;
+    const done = m.tasks.filter(t => ST[t.id]).length;
+    const div = document.createElement('div');
+    div.className = 'month-card';
+    div.innerHTML = `
+      <div class="month-head ${open ? 'open' : ''}" onclick="tog('${m.id}')">
+        <div class="m-dot" style="background:${m.color}"></div>
+        <div class="m-title">${m.label}</div>
+        <div class="m-meta">${m.meta}</div>
+        <div class="m-count" id="mc_${m.id}">${done}/${m.tasks.length}</div>
+        <div class="m-chev ${open ? 'open' : ''}" id="cv_${m.id}">▾</div>
+      </div>
+      <div id="tl_${m.id}" style="display:${open ? 'block' : 'none'}">
+        <div class="task-list">
+          ${m.tasks.map(t => {
+            const ck = !!ST[t.id];
+            const sv = ST[t.sk] || '';
+            return `<div class="task-row">
+              <div class="cb ${ck ? 'done' : ''}" onclick="tick('${t.id}')" role="checkbox" aria-checked="${ck}" tabindex="0">
+                <svg class="cb-check" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1.5 5L4 7.5L8.5 2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="task-body">
+                <div class="task-title ${ck ? 'done' : ''}">${t.text}</div>
+                <div class="task-sub ${ck ? 'done' : ''}">${t.sub}</div>
+                ${t.score ? `<div class="score-row">
+                  <input class="score-input" type="number" min="200" max="700" step="1" placeholder="Skor" value="${sv}"
+                    onchange="sscore('${t.sk}', this.value)" oninput="upill('${t.sk}', this.value); renderScoreGrid()">
+                  <span class="score-lbl">/ 700 poin</span>
+                  <span id="pl_${t.sk}">${spill(sv)}</span>
+                </div>` : ''}
+              </div>
+              <span class="badge ${t.badge}">${t.label}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    mc.appendChild(div);
+  });
+  updg();
+  renderScoreGrid();
+}
+
+function tog(id) {
+  const tl = document.getElementById('tl_' + id);
+  const cv = document.getElementById('cv_' + id);
+  const hd = tl.previousElementSibling;
+  const open = tl.style.display !== 'none';
+  tl.style.display = open ? 'none' : 'block';
+  cv.classList.toggle('open', !open);
+  hd.classList.toggle('open', !open);
+  ST['o_' + id] = !open;
+  save();
+}
+
+function tick(id) {
+  ST[id] = !ST[id];
+  save();
+  const cb = document.querySelector(`.cb[onclick="tick('${id}')"]`);
+  if (cb) {
+    cb.classList.toggle('done', ST[id]);
+    cb.setAttribute('aria-checked', ST[id]);
+    const row = cb.closest('.task-row');
+    if (row) {
+      row.querySelector('.task-title')?.classList.toggle('done', ST[id]);
+      row.querySelector('.task-sub')?.classList.toggle('done', ST[id]);
+    }
+  }
+  const m = MONTHS.find(m => m.tasks.find(t => t.id === id));
+  if (m) {
+    const done = m.tasks.filter(t => ST[t.id]).length;
+    const el = document.getElementById('mc_' + m.id);
+    if (el) el.textContent = `${done}/${m.tasks.length}`;
+  }
+  updg();
+}
+
+function sscore(sk, v) { ST[sk] = v; save(); upill(sk, v); renderScoreGrid(); }
+function upill(sk, v) { const el = document.getElementById('pl_' + sk); if (el) el.innerHTML = spill(v); }
+
+function updg() {
+  const all = MONTHS.flatMap(m => m.tasks);
+  const total = all.length;
+  const done = all.filter(t => ST[t.id]).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('gfill').style.width = pct + '%';
+  document.getElementById('gpct').textContent = pct + '%';
+  document.getElementById('gsub').textContent = `${done} dari ${total} item selesai`;
+}
+
+function resetAll() {
+  if (!confirm('Reset semua progress? Data checklist dan skor akan terhapus.')) return;
+  localStorage.removeItem('mmt_its_feb27');
+  Object.keys(ST).forEach(k => delete ST[k]);
+  render();
+}
+
+document.addEventListener('keydown', e => {
+  if ((e.key === ' ' || e.key === 'Enter') && document.activeElement?.classList.contains('cb')) {
+    e.preventDefault();
+    document.activeElement.click();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
